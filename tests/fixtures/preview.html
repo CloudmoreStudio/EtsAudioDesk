@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>E听说教师端 · 测试试卷预览</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px 36px 120px;
+        color: #24372f;
+        background: #f5f3ed;
+        font-family: "Microsoft YaHei", sans-serif;
+        font-size: 15px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      .part-box {
+        margin-top: 14px;
+        padding: 12px 18px;
+        border: 1px solid #dce4df;
+        border-radius: 12px;
+        background: #fffdf8;
+      }
+      .part-name {
+        font-weight: 700;
+      }
+      .part-que {
+        margin-top: 6px;
+      }
+      .part-que-que {
+        margin: 6px 0;
+      }
+      .horn-icon {
+        display: inline-block;
+        width: 28px;
+        height: 20px;
+        margin-left: 6px;
+        border: 0;
+        border-radius: 6px;
+        background: #d6f1e8;
+        cursor: pointer;
+        vertical-align: middle;
+      }
+      .horn-icon::after {
+        content: "▶";
+        color: #0d7c67;
+        font-size: 11px;
+      }
+      .ans-que-box {
+        margin-top: 8px;
+        padding: 8px 12px;
+        border-left: 3px solid #efb257;
+        background: #fff8eb;
+      }
+      .read-play {
+        margin-top: 6px;
+        font-weight: 650;
+      }
+      .fullaudioDownload {
+        margin-top: 16px;
+        padding: 8px 14px;
+        border: 0;
+        border-radius: 8px;
+        color: #fff;
+        background: #0e8a74;
+        cursor: pointer;
+      }
+      .stu-ans-win,
+      .audio-list {
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px dashed #d7a7a0;
+        border-radius: 10px;
+        background: #fbefec;
+      }
+      .audio-div {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 50;
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 10px;
+        background: #17352c;
+      }
+      .audio-div button {
+        border: 0;
+        border-radius: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+      }
+      .toolbar {
+        position: fixed;
+        left: 18px;
+        bottom: 18px;
+        z-index: 40;
+        display: flex;
+        gap: 8px;
+      }
+      .toolbar button {
+        padding: 9px 14px;
+        border: 1px solid #bfd4cb;
+        border-radius: 9px;
+        background: #fff;
+        cursor: pointer;
+      }
+      #audio {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="setApp">
+      <h1 class="moni-title">2026年九年级英语听说模拟卷</h1>
+      <p>真实页面结构的最小复刻，仅用于扩展自动化测试。</p>
+
+      <section class="part-box">
+        <div class="part-title">
+          <span class="part-name">模仿朗读</span>
+          <span class="horn-icon" data-src="/mock/audio/title-ignore.wav" data-group_name="模仿朗读"></span>
+        </div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              The future belongs to those who prepare for it today.
+              <span class="horn-icon" data-src="/mock/audio/read.wav" data-group_name="模仿朗读" data-index_text="1"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">听选信息1</span></div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              <span class="original-text">W: I have a smart cooking robot at home. It makes cooking so easy for me.</span>
+              <span class="horn-icon" data-src="/mock/audio/listen1.wav" data-group_name="听选信息1" data-index_text="2"></span>
+            </p>
+          </div>
+          <div class="part-que-que">
+            <p>
+              What robot does Amy have at home?
+              <span class="horn-icon" data-src="/mock/audio/listen1-extra.wav" data-group_name="听选信息1" data-index_text="2"></span>
+            </p>
+          </div>
+          <div class="ans-que-box">
+            <div class="ans-title">参考答案：</div>
+            <p>
+              A smart cooking robot.
+              <span class="horn-icon" data-src="/mock/audio/askaudio-listen1.wav" data-group_name="听选信息1" data-index_text="2"></span>
+              <span class="horn-icon" data-answer_audio="1" data-src="/mock/audio/ref-ignore.wav" data-group_name="听选信息1" data-index_text="2"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">听选信息2</span></div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              <span class="original-text">M: The train leaves at half past eight, so let's meet at the station at eight.</span>
+              <span class="horn-icon" data-src="/mock/audio/listen2.wav" data-group_name="听选信息2" data-index_text="4"></span>
+            </p>
+          </div>
+          <div class="part-que-que">
+            <p>
+              When will they meet?
+              <span class="horn-icon" data-src="/mock/audio/listen2-extra.wav" data-group_name="听选信息2" data-index_text="4"></span>
+            </p>
+          </div>
+          <div class="ans-que-box">
+            <p>
+              At eight.
+              <span class="horn-icon" data-src="/mock/audio/askaudio-listen2.wav" data-group_name="听选信息2" data-index_text="4"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">听选信息3</span></div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              <span class="original-text">The school library will be closed for repairs next Monday and Tuesday.</span>
+              <span class="horn-icon" data-src="/mock/audio/listen3.wav" data-group_name="听选信息3" data-index_text="6"></span>
+            </p>
+          </div>
+          <div class="ans-que-box">
+            <p>
+              It will be closed for two days.
+              <span class="horn-icon" data-src="/mock/audio/askaudio-listen3.wav" data-group_name="听选信息3" data-index_text="6"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">回答问题</span></div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              <span class="original-text">I'm David. Last Christmas, I had a terrible experience at the airport.</span>
+              <span class="horn-icon" data-src="/mock/audio/respond.wav" data-group_name="回答问题" data-index_text="8"></span>
+            </p>
+          </div>
+          <div class="ans-que-box">
+            <p>
+              What did David think of the experience?
+              <span class="horn-icon" data-src="/mock/audio/askaudio-question.wav" data-group_name="回答问题" data-index_text="8"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">短文复述</span></div>
+        <div class="part-que">
+          <div class="read-play">
+            <span class="horn-icon" data-src="/mock/audio/retell.wav" data-group_name="短文复述" data-index_text="10"></span>
+            播放全文
+          </div>
+          <div class="part-que-que">
+            <p>
+              Amy has a smart cooking robot at home.
+              <span class="horn-icon" data-src="/mock/audio/retell-sentence-1.wav" data-group_name="短文复述" data-index_text="10" data-fenju="1"></span>
+            </p>
+            <p>
+              It finishes its job in about half an hour.
+              <span class="horn-icon" data-src="/mock/audio/retell-sentence-2.wav" data-group_name="短文复述" data-index_text="10" data-fenju="2"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="part-box">
+        <div class="part-title"><span class="part-name">询问信息标题</span></div>
+        <div class="part-que">
+          <div class="part-que-que">
+            <p>
+              <span class="original-text">请根据以下中文提示，用英语提出两个问题。</span>
+              <span class="horn-icon" data-src="/mock/audio/title-ask.wav" data-group_name="询问信息标题" data-index_text="12"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <button type="button" class="fullaudioDownload" data-src="/mock/audio/full.wav" data-fullaudio="1">
+        下载全文音频
+      </button>
+
+      <section class="stu-ans-win" aria-label="学生作答录音区域">
+        <strong>学生作答（不应被收集）</strong>
+        <span class="horn-icon horn-record" data-src="/mock/audio/student-secret.wav" data-stu-id="s1" data-stu-name="张三" data-group_name="学生作答"></span>
+      </section>
+      <section class="audio-list" aria-label="学情列表录音区域">
+        <span class="horn-icon horn-record" data-src="/mock/audio/student-secret-2.wav" data-stu-id="s2" data-stu-name="李四"></span>
+      </section>
+      <button id="studentTrigger" type="button" class="horn-icon horn-one-stu" data-src="/mock/audio/student-secret-3.wav" data-stu-id="s3" data-stu-name="王五" style="margin-top: 18px; width: 110px">学生作答</button>
+
+      <audio id="audio" preload="auto"></audio>
+      <div class="toolbar">
+        <button id="playUnknown" type="button">播放未知录音</button>
+      </div>
+    </div>
+
+    <script>
+      window.PAPER_TITLE = "2026年九年级英语听说模拟卷";
+      window.setApp = {
+        homework_name: window.PAPER_TITLE,
+        struct: { name: window.PAPER_TITLE },
+        now_work: { set: [{ name: window.PAPER_TITLE, short_name: "模拟卷" }] }
+      };
+      window.nativeDownloadClicks = 0;
+      window.nativeFullClicks = 0;
+      window.studentPlayClicks = 0;
+      window.originalPlayClicks = 0;
+
+      var player = document.getElementById("audio");
+      function installPanel() {
+        var old = document.querySelector(".audio-div");
+        if (old) old.remove();
+        var panel = document.createElement("div");
+        panel.className = "audio-div";
+        panel.innerHTML =
+          '<button type="button" class="icon-audio">暂停</button>' +
+          '<button type="button" class="audio-download">下载录音</button>';
+        document.body.appendChild(panel);
+      }
+      document.addEventListener("click", function (event) {
+        var full = event.target.closest && event.target.closest(".fullaudioDownload");
+        if (full) {
+          window.nativeFullClicks += 1;
+          return;
+        }
+        var horn = event.target.closest && event.target.closest(".horn-icon[data-src]");
+        if (horn) {
+          if (horn.hasAttribute("data-stu-id")) window.studentPlayClicks += 1;
+          else window.originalPlayClicks += 1;
+          player.src = horn.getAttribute("data-src");
+          var promise = player.play();
+          if (promise && promise.catch) promise.catch(function () {});
+          installPanel();
+          return;
+        }
+        var download = event.target.closest && event.target.closest(".audio-div .audio-download");
+        if (download) window.nativeDownloadClicks += 1;
+      });
+      document.getElementById("playUnknown").addEventListener("click", function () {
+        player.src = "/mock/audio/unknown-recording.wav";
+        var promise = player.play();
+        if (promise && promise.catch) promise.catch(function () {});
+      });
+    </script>
+  </body>
+</html>

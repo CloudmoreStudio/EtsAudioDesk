@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>E听说教师端 · 课堂讲评</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 30px 40px;
+        color: #24372f;
+        background: #f5f3ed;
+        font-family: "Microsoft YaHei", sans-serif;
+      }
+      .player-card {
+        margin-top: 18px;
+        padding: 22px;
+        max-width: 720px;
+        border: 1px solid #d9e4de;
+        border-radius: 16px;
+        background: #fffdf8;
+      }
+      button {
+        margin: 6px 8px 6px 0;
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 10px;
+        color: #fff;
+        background: #0e8a74;
+        cursor: pointer;
+      }
+      button.student {
+        background: #a76a5e;
+      }
+      audio {
+        display: block;
+        width: 100%;
+        margin-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>课堂讲评 · 原文与参考答案音频</h1>
+    <p>用于验证课堂讲评 SPA 数据识别；学生作答反馈只用于确认会被排除。</p>
+    <div class="player-card">
+      <div><strong>第 5 题 · 听短对话</strong></div>
+      <button id="playOriginal" type="button">播放原文</button>
+      <button id="playQuestion" type="button">播放题目原文</button>
+      <button id="playModelAnswer" type="button">播放参考答案</button>
+      <button id="playStudentAudio" class="student" type="button">播放学生作答（应排除）</button>
+      <audio id="player" controls preload="auto"></audio>
+    </div>
+    <script>
+      var classroomContent = {
+        main: {
+          group: [
+            {
+              audio: "/mock/audio/classroom-original.wav",
+              question: [
+                {
+                  questionAudio: "/mock/audio/classroom-question.wav",
+                  modelAudio: "/mock/audio/classroom-model.wav",
+                  feedback: {
+                    answer: "/mock/audio/classroom-student.wav",
+                    answerDuration: 9.8
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      };
+      window.globalStore = {
+        state: {
+          item: {
+            taskInfo: {
+              taskId: "task-classroom-01",
+              taskName: "2026年5月九年级英语听说模拟卷（课堂讲评）"
+            },
+            itemInfo: {
+              itemId: "item-listening-01",
+              itemIndex: 4,
+              itemName: "听短对话",
+              itemContent: classroomContent
+            }
+          }
+        }
+      };
+      var player = document.getElementById("player");
+      function bindPlay(selector, url) {
+        document.querySelector(selector).addEventListener("click", function () {
+          player.src = url;
+          var promise = player.play();
+          if (promise && promise.catch) promise.catch(function () {});
+        });
+      }
+      bindPlay("#playOriginal", "/mock/audio/classroom-original.wav");
+      bindPlay("#playQuestion", "/mock/audio/classroom-question.wav");
+      bindPlay("#playModelAnswer", "/mock/audio/classroom-model.wav");
+      bindPlay(
+        "#playStudentAudio",
+        classroomContent.main.group[0].question[0].feedback.answer
+      );
+    </script>
+  </body>
+</html>

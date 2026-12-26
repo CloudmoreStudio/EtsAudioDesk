@@ -1,0 +1,84 @@
+{
+  "manifest_version": 3,
+  "name": "E听说 · 原文音频助手",
+  "short_name": "E听说音频助手",
+  "version": "1.2.0",
+  "description": "识别 E听说教师端与讯飞英语智慧教学平台的题型原文音频，按「试卷名 + 题目类型」命名下载，自动排除题干、标题与学生录音。",
+  "minimum_chrome_version": "114",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "E听说 · 原文音频助手",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://teacher.ets100.com/*",
+    "https://jkpt.koukao.cn/its/*",
+    "https://jkpt.koukao.cn/analysis/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teacher.ets100.com/*"
+      ],
+      "js": [
+        "content/page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://teacher.ets100.com/*"
+      ],
+      "js": [
+        "shared/naming.js",
+        "content/extract.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    },
+    {
+      "matches": [
+        "https://jkpt.koukao.cn/its/*",
+        "https://jkpt.koukao.cn/analysis/*"
+      ],
+      "js": [
+        "content/jkpt-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://jkpt.koukao.cn/its/*",
+        "https://jkpt.koukao.cn/analysis/*"
+      ],
+      "js": [
+        "shared/naming.js",
+        "content/extract.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ]
+}

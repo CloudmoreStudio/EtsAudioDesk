@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>E听说 · 原文音频助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <div id="mainView" class="view">
+        <header class="topbar">
+          <div class="brand">
+            <img class="brand-mark" src="../icons/icon48.png" alt="" width="36" height="36" />
+            <div class="brand-copy">
+              <div class="brand-name">E听说 <span>原文音频助手</span></div>
+              <div class="brand-sub">ETS AUDIO DESK</div>
+            </div>
+          </div>
+          <div class="top-actions">
+            <button id="helpBtn" class="icon-button" type="button" title="使用说明" aria-label="使用说明">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.6" />
+                <path d="M9.7 9.3a2.4 2.4 0 1 1 3.7 2c-.8.55-1.4 1.08-1.4 2.15" />
+                <path d="M12 16.9h.01" />
+              </svg>
+            </button>
+            <button id="settingsBtn" class="icon-button" type="button" title="下载设置" aria-label="下载设置">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z" />
+                <path d="M19 13.4v-2.8l-2-.55a6 6 0 0 0-.55-1.32l1.03-1.8-1.98-1.98-1.8 1.03a6 6 0 0 0-1.32-.55l-.55-2H8.05l-.55 2a6 6 0 0 0-1.32.55l-1.8-1.03-1.98 1.98 1.03 1.8a6 6 0 0 0-.55 1.32l-2 .55v2.8l2 .55c.12.47.3.91.55 1.32l-1.03 1.8 1.98 1.98 1.8-1.03c.41.25.85.43 1.32.55l.55 2h2.8l.55-2c.47-.12.91-.3 1.32-.55l1.8 1.03 1.98-1.98-1.03-1.8c.25-.41.43-.85.55-1.32l2-.55Z" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main id="content" class="content">
+          <section class="paper-card" aria-label="当前试卷">
+            <svg class="hero-wave" viewBox="0 0 220 100" aria-hidden="true">
+              <rect x="4" y="50" width="5" height="21" rx="2.5" />
+              <rect x="18" y="41" width="5" height="39" rx="2.5" />
+              <rect x="32" y="31" width="5" height="56" rx="2.5" />
+              <rect x="46" y="44" width="5" height="31" rx="2.5" />
+              <rect x="60" y="25" width="5" height="64" rx="2.5" />
+              <rect x="74" y="37" width="5" height="42" rx="2.5" />
+              <rect x="88" y="17" width="5" height="78" rx="2.5" />
+              <rect x="102" y="34" width="5" height="46" rx="2.5" />
+              <rect x="116" y="26" width="5" height="61" rx="2.5" />
+              <rect x="130" y="42" width="5" height="32" rx="2.5" />
+              <rect x="144" y="31" width="5" height="51" rx="2.5" />
+              <rect x="158" y="46" width="5" height="25" rx="2.5" />
+              <rect x="172" y="38" width="5" height="40" rx="2.5" />
+              <rect x="186" y="47" width="5" height="22" rx="2.5" />
+              <rect x="200" y="42" width="5" height="31" rx="2.5" />
+            </svg>
+            <div class="paper-head">
+              <span class="eyebrow">当前试卷</span>
+              <span id="connectionChip" class="connection-chip"><i></i><span>等待识别</span></span>
+            </div>
+            <div class="paper-title-wrap">
+              <input
+                id="paperTitle"
+                class="paper-title-input"
+                type="text"
+                maxlength="120"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="当前试卷名称，可修改"
+                placeholder="未命名试卷"
+              />
+              <svg class="paper-edit-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14.7 5.1 4.2 4.2M5 19l1-4.4L16.8 3.8a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L9.4 18 5 19Z" />
+              </svg>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-main">
+                <strong id="totalCount">0</strong>
+                <span>个题目类型 · 原文音频</span>
+              </div>
+              <div class="stat-breakdown" aria-label="音频分类统计">
+                <span class="stat-pill"><i class="stat-dot original"></i>仅保留英语原文</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="toolbar">
+            <div class="tabs" role="tablist" aria-label="筛选音频类型">
+              <button class="tab is-active" type="button" role="tab" data-filter="all" aria-selected="true">
+                原文列表 <span id="tabCountAll" class="tab-count">0</span>
+              </button>
+            </div>
+            <button id="refreshBtn" class="refresh-button" type="button" title="重新扫描本页" aria-label="重新扫描本页">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.2 8.2V4.1m0 0h-4.1m4.1 0-3.1 3.1A7.4 7.4 0 1 0 19.3 14" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="listArea" class="list-area" aria-live="polite"></div>
+        </main>
+
+        <footer class="footer">
+          <div id="privacyLine" class="privacy-line">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.5 19 6v5.2c0 4.5-2.8 7.7-7 9.3-4.2-1.6-7-4.8-7-9.3V6l7-2.5Z" />
+              <path d="m8.8 12 2.1 2.1 4.3-4.4" />
+            </svg>
+            <span id="privacyText">仅收集原文与参考答案，不含学生作答录音</span>
+          </div>
+          <button id="downloadAllBtn" class="download-all" type="button" disabled>
+            <span class="download-all-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 17.2v1.7c0 1 .8 1.8 1.8 1.8h10.4c1 0 1.8-.8 1.8-1.8v-1.7" />
+              </svg>
+            </span>
+            <span id="downloadAllText">下载当前列表</span>
+          </button>
+        </footer>
+      </div>
+
+      <div id="settingsView" class="view settings-view" hidden>
+        <header class="settings-head">
+          <button id="settingsBack" class="icon-button back-button" type="button" aria-label="返回音频列表" title="返回">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7" /></svg>
+          </button>
+          <div class="settings-heading">
+            <div class="settings-kicker">SETTINGS</div>
+            <h1>下载设置</h1>
+          </div>
+          <button id="helpBtn2" class="icon-button" type="button" title="使用说明" aria-label="使用说明">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.6" />
+              <path d="M9.7 9.3a2.4 2.4 0 1 1 3.7 2c-.8.55-1.4 1.08-1.4 2.15" />
+              <path d="M12 16.9h.01" />
+            </svg>
+          </button>
+        </header>
+        <main class="content settings-content">
+          <section class="settings-section">
+            <div class="section-label">命名格式</div>
+            <div id="presetList" class="preset-list" role="radiogroup" aria-label="命名格式"></div>
+          </section>
+
+          <section class="setting-card archive-card">
+            <div class="setting-copy">
+              <div class="setting-title">按试卷归档</div>
+              <div class="setting-desc">保存到「下载 / E听说原文 / 试卷名 /」</div>
+            </div>
+            <label class="switch">
+              <input id="archiveToggle" type="checkbox" aria-label="按试卷归档" />
+              <span class="switch-track"><span class="switch-thumb"></span></span>
+            </label>
+          </section>
+
+          <section class="preview-section">
+            <div class="section-label">保存路径预览</div>
+            <div class="preview-card">
+              <div class="preview-card-head">
+                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7l5 5v12H6z" /><path d="M13 3.5v5h5" /></svg><span id="previewKind">文件名示例</span></span>
+                <span id="previewBadge" class="preview-badge">实时</span>
+              </div>
+              <div id="previewPath" class="preview-path"></div>
+            </div>
+            <p class="settings-note">试卷名会被清理掉 Windows 文件名中的非法字符，过长时自动缩短。</p>
+          </section>
+
+          <button id="helpRow" class="link-row" type="button">
+            <span class="link-row-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 4.5h9.2c1.2 0 2.3.5 3.1 1.3l.7.7v13H7.4a2 2 0 0 1-2-2v-13Z" /><path d="M8 8.5h6M8 12h7M8 15.5h4.5" /></svg>
+            </span>
+            <span class="link-row-copy"><strong>使用说明与常见问题</strong><small>命名规则、原文 / 学生录音区别、故障排查</small></span>
+            <svg class="link-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          </button>
+
+          <div class="settings-about">
+            <div class="about-badge">LOCAL ONLY</div>
+            <p>所有识别与命名都在本机完成，不上传试卷、账号或音频内容。</p>
+            <p class="about-small">E听说 · 原文音频助手 v1.2.0 · 非官方效率工具</p>
+          </div>
+        </main>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    </div>
+    <script src="../shared/naming.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
