@@ -315,10 +315,6 @@
     head.appendChild(title);
     body.appendChild(head);
 
-    if (item.clicked) {
-      body.appendChild(createElement("p", "card-meta", "已捕获"));
-    }
-
     var filename = Naming.filenameFor(item, filenameOptions());
     var filenameNode = createElement("p", "filename");
     renderFilename(filenameNode, filename);

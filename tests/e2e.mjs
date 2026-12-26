@@ -55,6 +55,14 @@ const SECTION_ORDER = ["模仿朗读", "听选信息1", "听选信息2", "听选
 const CLASSROOM_PAPER = "2026年5月九年级英语听说模拟卷（课堂讲评）";
 const JKPT_PAPER = "2026年高一英语听说模拟卷（智慧平台）";
 const REPORT_PAPER = "2026年九年级英语听说模拟卷（分析报告）";
+const REPORT_SECTION_ORDER = [
+  "模仿朗读",
+  "听选信息（1）",
+  "听选信息（2）",
+  "听选信息（3）",
+  "回答问题",
+  "短文复述"
+];
 const phaseLog = [];
 
 function logPhase(message) {
@@ -754,19 +762,23 @@ try {
   logPhase("jkpt：按 .group-audio Vue 数据识别 6 个题型，忽略标题/题目音频，命名同步");
 
   // jkpt 模拟考试分析报告：试卷讲解页的主录音来自 ListenContentAndAudio，
-  // 没有 .group-audio 类；通过 GroupContainer 标题与主录音 DOM 结构识别。
+  // 模仿朗读走 ReadPassageStandard 的正文 .audio-box；同一题型的多段主录音
+  // 必须全部保留，并用（1）（2）…区分，同时清理分值、节次和顶层大标题。
   await navigate(client, fixturePage.sessionId, reportUrl);
   const reportState = await waitForState(
     (state) =>
       state.appType === "jkpt" &&
       state.captures.length === 6 &&
       state.paperTitle === REPORT_PAPER,
-    "分析报告试卷讲解页识别 6 个题型主录音"
+    "分析报告试卷讲解页识别模仿朗读、3 段听选信息、回答问题、短文复述"
   );
   assert.deepEqual(
     reportState.state.captures.map((item) => item.section),
-    SECTION_ORDER
+    REPORT_SECTION_ORDER
   );
+  for (const label of REPORT_SECTION_ORDER) {
+    assert.equal(/[（(]?\d+(?:\.\d+)?\s*分|[×xX*=]|信息获取|^第.+节/.test(label), false, `报告页标签不应残留分值/节次/大标题：${label}`);
+  }
   assert.deepEqual(
     reportState.state.captures.map((item) => new URL(item.url).pathname),
     [
@@ -800,11 +812,15 @@ try {
   const reportCards = await cardFilenames();
   assert.deepEqual(
     reportCards.map((card) => card.title),
-    SECTION_ORDER
+    REPORT_SECTION_ORDER
   );
   assert.equal(
     reportCards.find((card) => card.title === "模仿朗读").filename,
     `${REPORT_PAPER}_模仿朗读_原文.wav`
+  );
+  assert.equal(
+    reportCards.find((card) => card.title === "听选信息（2）").filename,
+    `${REPORT_PAPER}_听选信息（2）_原文.wav`
   );
   await clickByMouse(
     client,
@@ -823,12 +839,16 @@ try {
     "分析报告页模仿朗读 clicked 状态"
   );
   assert.equal(await pageEval(fixturePage, "window.reportPlayClicks"), 1);
+  await waitFor(async () => {
+    const text = await pageEval(popupPage, "document.body.innerText");
+    return text.includes("已捕获") ? null : true;
+  }, "弹窗不再显示“已捕获”文字");
   await captureScreenshot(
     client,
     popupPage.sessionId,
     path.join(screenshotsDir, "popup-report.png")
   );
-  logPhase("jkpt /analysis 报告讲解页：识别 6 个题型主录音，排除提问/提示/学生/询问信息");
+  logPhase("jkpt /analysis 报告讲解页：补齐模仿朗读与听选信息（1/2/3），清理分值/节次/大标题并去除“已捕获”");
 
   console.log("\n[e2e] PASS");
   console.log(

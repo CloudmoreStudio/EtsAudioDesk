@@ -120,7 +120,7 @@ function sanitizeCandidate(raw) {
     subNumber: Naming.normalizeNumber(raw.subNumber),
     sentenceNo: Naming.normalizeNumber(raw.sentenceNo),
     context: clean(raw.context, 160),
-    source: raw.source === "classroom" ? "classroom" : "dom",
+    source: ["classroom", "jkpt", "jkpt-report"].includes(raw.source) ? raw.source : "dom",
     pageType: clean(raw.pageType, 24) || "teacher",
     firstSeen: Number(raw.firstSeen) || Date.now(),
     sequence: Number.isFinite(Number(raw.sequence)) ? Number(raw.sequence) : 0,
@@ -212,7 +212,14 @@ async function applySync(tabId, incoming) {
       }
       const merged = Naming.mergeCandidate(previous, next);
       merged.url = next.url || merged.url;
-      merged.sequence = previous.sequence;
+      if (next.source === "jkpt-report") {
+        // 报告页的录音会随着分组加载出现序号（听选信息（1）/（2）/（3））；
+        // 用最新快照的题型名与顺序，避免先返回的第一条一直停留在旧标签。
+        merged.section = next.section || merged.section;
+        merged.sequence = next.sequence;
+      } else {
+        merged.sequence = previous.sequence;
+      }
       merged.firstSeen = previous.firstSeen || next.firstSeen;
       merged.clicked = Boolean(previous.clicked || next.clicked);
       copyDownloadFields(previous, merged);

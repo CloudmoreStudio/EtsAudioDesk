@@ -27,7 +27,7 @@
       <main id="top">
         <section class="hero">
           <div class="hero-copy">
-            <div class="hero-kicker"><span></span>QUICK START GUIDE · v1.2</div>
+            <div class="hero-kicker"><span></span>QUICK START GUIDE · v1.3</div>
             <h1>只留英语原文，<br /><span>按题目类型收好。</span></h1>
             <p class="hero-lead">
               打开 E 听说教师端或讯飞英语智慧教学平台的试卷预览，插件只保留模仿朗读、听选信息、回答问题、短文复述等<strong>题目类型的英语原文主录音</strong>，
@@ -218,7 +218,7 @@
             <details>
               <summary><span>为什么现在只显示 6 条，之前是 17 条？</span><i></i></summary>
               <div class="faq-body">
-                <p>之前把同一题型下的题目标题朗读、逐题提问 / 答案区和复述分句的多个触发点都当成了「原文」。新版本每个题目类型只取第一条主录音，并且排除标题 / 题干 / 参考答案 / 分句 / 合并全文；因此这份广东听说卷只剩六个题型。</p>
+                <p>之前把同一题型下的题目标题朗读、逐题提问 / 答案区和复述分句的多个触发点都当成了「原文」。E 听说端现在每个题目类型只取第一条主录音，并排除标题 / 题干 / 参考答案 / 分句 / 合并全文；因此这份广东听说卷只剩六个题型。讯飞 /analysis 报告页保留同一题型的多段主录音，会自动命名为「听选信息（1）」「听选信息（2）」「听选信息（3）」，不再只留下第一段。</p>
               </div>
             </details>
             <details>
@@ -248,7 +248,7 @@
             <details>
               <summary><span>讯飞英语智慧教学平台（jkpt.koukao.cn）怎么支持？</span><i></i></summary>
               <div class="faq-body">
-                <p>已支持两类页面：① <code>/its/</code> 下的「试卷预览 / 试卷详情」，读取 <code>.group-audio</code> 的 Vue URL；② <code>/analysis/</code> 下的「模拟考试分析报告 → 试卷讲解」，识别 <code>ListenContentAndAudio</code> 包裹的主录音（<code>.group-content-container</code> 下的 <code>.audio-bar-wrap</code>），按 <code>.group-title .section-name</code> 命名，排除题内提问、提示音、学生作答和询问信息。平台门户首页、组卷编辑、其他分析标签页不在范围内。</p>
+                <p>已支持两类页面：① <code>/its/</code> 下的「试卷预览 / 试卷详情」，读取 <code>.group-audio</code> 的 Vue URL；② <code>/analysis/</code> 下的「模拟考试分析报告 → 试卷讲解」：<code>ListenContentAndAudio</code> 分组主录音，以及「模仿朗读」<code>ReadPassageStandard</code> 的正文 <code>.audio-box</code> 录音。题型名会去掉「信息获取（15分）」这类顶层大标题、「第一节 / 第二节」节次和分值括号；同一题型有多段主录音时，全部保留并加上（1）（2）（3）序号。自动排除题内提问、提示音、学生作答和询问信息。平台门户首页、组卷编辑、其他分析标签页不在范围内。</p>
               </div>
             </details>
             <details>
@@ -289,7 +289,7 @@
       <footer class="site-footer">
         <div>
           <strong>E听说 · 原文音频助手</strong>
-          <span>v1.2.0 · 非官方本地效率工具</span>
+          <span>v1.3.0 · 非官方本地效率工具</span>
         </div>
         <p>只整理你有权访问的题目类型英语原文。请遵守学校与平台的使用规定。</p>
       </footer>

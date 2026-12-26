@@ -1,6 +1,6 @@
 {
   "name": "ets-audio-desk",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "license": "MIT",
   "description": "E听说教师端原文与参考答案音频识别、自动命名下载的 Chromium Manifest V3 扩展",

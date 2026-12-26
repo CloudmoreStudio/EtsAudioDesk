@@ -168,12 +168,52 @@
     return label;
   }
 
-  function normalizeReportLabel(value) {
+  function stripReportScores(value) {
+    return clean(
+      String(value || "").replace(
+        /[（(][^（）()]{0,40}(?:分|[×xX*]|=)[^（）()]{0,15}[）)]/g,
+        " "
+      )
+    );
+  }
+
+  function stripReportOrdinal(value) {
     var text = clean(value);
-    if (!text) return "";
     text = text.replace(/^[一二三四五六七八九十百]+[、.．]\s*/, "");
-    text = text.replace(/^第[一二三四五六七八九十百\d]+(?:节|部分|大题|小题)[\s、.．:：-]*/, "");
-    text = text.replace(/[（(][^（）()]{0,30}[）)]\s*$/, "").trim();
+    text = text.replace(
+      /^第[一二三四五六七八九十百\d]+(?:节|部分|大题|小题)[\s、.．:：-]*/,
+      ""
+    );
+    return clean(text);
+  }
+
+  function reportSectionTitle(element) {
+    var section = element.closest(".section-container, .section-item");
+    if (!section) return "";
+    var node = section.querySelector(".section-title .rich-text-content");
+    if (!node) node = section.querySelector(".section-title");
+    return node ? clean(node.textContent) : "";
+  }
+
+  function normalizeReportBase(value) {
+    return stripReportOrdinal(stripReportScores(value));
+  }
+
+  function normalizeReportLabel(value, element) {
+    var parentBase = element ? normalizeReportBase(reportSectionTitle(element)) : "";
+    var text = stripReportScores(value);
+    if (!text) return parentBase.slice(0, 80);
+    text = text.replace(/^[一二三四五六七八九十百]+[、.．]\s*/, "");
+    // 「二、信息获取（15分） 第一节 听选信息（1.5×6=9分）」先去掉最前面的
+    // 顶层大标题（信息获取），再去掉节次，只留下题目类型。
+    if (parentBase && text.indexOf(parentBase) === 0) {
+      text = clean(text.slice(parentBase.length).replace(/^[\s、.．:：-]+/, ""));
+    }
+    text = stripReportOrdinal(text);
+    if (parentBase && text.indexOf(parentBase) === 0) {
+      text = clean(text.slice(parentBase.length).replace(/^[\s、.．:：-]+/, ""));
+    }
+    if (!text) text = parentBase;
     if (!text || /^第[一二三四五六七八九十百\d]+(?:节|部分)$/.test(text)) return "";
     return text.slice(0, 80);
   }
@@ -183,19 +223,11 @@
     if (group) {
       var groupName = group.querySelector(".group-title .section-name");
       if (groupName) {
-        var groupLabel = normalizeReportLabel(groupName.textContent);
+        var groupLabel = normalizeReportLabel(groupName.textContent, element);
         if (groupLabel) return groupLabel;
       }
     }
-    var section = element.closest(".section-container, .section-item");
-    if (section) {
-      var titleNode = section.querySelector(".section-title .rich-text-content, .section-title");
-      if (titleNode) {
-        var sectionLabel = normalizeReportLabel(titleNode.textContent);
-        if (sectionLabel) return sectionLabel;
-      }
-    }
-    return "";
+    return normalizeReportBase(reportSectionTitle(element)).slice(0, 80);
   }
 
   function isReportGroupAudio(element) {
@@ -230,6 +262,21 @@
     return false;
   }
 
+  function isReportReadAloudAudio(element) {
+    if (element.closest(".student-wrap, .parse-wrap, .answer-wrap")) return false;
+    var itemWrap = element.closest(".item-wrap");
+    var vm = itemWrap && itemWrap.__vue__;
+    var name = vm && vm.$options && vm.$options.name;
+    if (name) return name === "ReadPassageStandard";
+    // 没有 Vue 实例信息时按可见结构回退：模仿朗读的正文录音位于
+    // .question-wrap > .audio-box，而不是 .question-title-box 里的提问。
+    var label = normalizeReportBase(reportSectionTitle(element));
+    return (
+      /模仿朗读/.test(label) &&
+      Boolean(element.closest(".question-wrap .audio-box, .audio-box"))
+    );
+  }
+
   function collectCandidates() {
     var result = [];
     var seen = new Set();
@@ -260,11 +307,41 @@
     }
 
     if (isReportPage()) {
+      var reportEntries = [];
+      var seenEntryKeys = new Set();
       Array.from(document.querySelectorAll(".audio-bar-wrap")).forEach(function (element) {
-        if (!isReportGroupAudio(element)) return;
+        var kind = "";
+        if (isReportGroupAudio(element)) kind = "group";
+        else if (isReportReadAloudAudio(element)) kind = "read";
+        else return;
         var url = audioUrlFromElement(element);
         if (!url) return;
-        add(url, reportLabelFor(element), "jkpt-report.group-audio", "jkpt-report");
+        var label = reportLabelFor(element);
+        if (!label || /询问信息|标题/.test(label)) return;
+        var entryKey = audioKey(url) + "|" + label.toLowerCase();
+        if (seenEntryKeys.has(entryKey)) return;
+        seenEntryKeys.add(entryKey);
+        reportEntries.push({
+          url: url,
+          baseLabel: label,
+          context: kind === "read" ? "jkpt-report.read-aloud" : "jkpt-report.group-audio"
+        });
+      });
+      var baseCounts = Object.create(null);
+      reportEntries.forEach(function (entry) {
+        var key = entry.baseLabel.toLowerCase();
+        baseCounts[key] = (baseCounts[key] || 0) + 1;
+      });
+      var baseIndices = Object.create(null);
+      reportEntries.forEach(function (entry) {
+        var key = entry.baseLabel.toLowerCase();
+        var index = baseIndices[key] || 0;
+        baseIndices[key] = index + 1;
+        var label =
+          baseCounts[key] > 1
+            ? entry.baseLabel + "（" + (index + 1) + "）"
+            : entry.baseLabel;
+        add(entry.url, label, entry.context, "jkpt-report");
       });
       return result;
     }
@@ -340,7 +417,7 @@
       // 只在实际点击播放控件时报告；音量条、原文按钮等不触发识别提示。
       if (!target.closest(".play-btn, .play-icon")) return;
       if (isReportPage()) {
-        if (!isReportGroupAudio(wrap)) return;
+        if (!isReportGroupAudio(wrap) && !isReportReadAloudAudio(wrap)) return;
       } else if (!wrap.classList.contains("group-audio")) {
         return;
       }

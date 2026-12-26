@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "E听说 · 原文音频助手",
   "short_name": "E听说音频助手",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "识别 E听说教师端与讯飞英语智慧教学平台的题型原文音频，按「试卷名 + 题目类型」命名下载，自动排除题干、标题与学生录音。",
   "minimum_chrome_version": "114",
   "icons": {
